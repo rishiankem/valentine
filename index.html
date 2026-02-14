@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>important question</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6ec;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      margin: 8px;
+    }
+
+    .yes {
+      background: #ff5c8a;
+      color: white;
+    }
+
+    .no {
+      background: #eee;
+      position: absolute;
+      touch-action: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <img src="valentine-cat.jpg" alt="cute cat offering a rose" />
+
+    <h1>Hey you 😌</h1>
+    <p>I have a very serious question.</p>
+
+    <button class="yes" onclick="yes()">Yes 💖</button>
+    <button class="no" id="no">No 🙄</button>
+  </div>
+
+  <script>
+    // YES FLOW
+    function yes() {
+      const card = document.getElementById("card");
+
+      card.innerHTML = `
+        <h1>Processing…</h1>
+        <p>Please wait while this app evaluates your decision.</p>
+      `;
+
+      setTimeout(() => {
+        card.innerHTML = `
+          <img src="freakasana.jpeg" alt="me being unhinged" />
+          <h1>Correct answer 😈</h1>
+          <p>
+            Happy Valentine’s Day.<br>
+            I will now continue to be obsessed with you.
+          </p>
+        `;
+      }, 1500);
+    }
+
+    // NO BUTTON DODGING (DESKTOP + MOBILE)
+    let noCount = 0;
+    const noButton = document.getElementById("no");
+    const card = document.getElementById("card");
+
+    function dodgeNo() {
+      noCount++;
+
+      const phrases = [
+        "nope",
+        "try again",
+        "be serious",
+        "wrong answer",
+        "absolutely not",
+        "nice try 😌"
+      ];
+
+      noButton.textContent =
+        phrases[Math.min(noCount, phrases.length - 1)];
+
+      const maxX = card.clientWidth - noButton.offsetWidth;
+      const maxY = card.clientHeight - noButton.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    // Desktop
+    noButton.addEventListener("mouseover", dodgeNo);
+
+    // Mobile
+    noButton.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodgeNo();
+    });
+  </script>
+</body>
+</html>
